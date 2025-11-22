@@ -75,19 +75,19 @@ const App: React.FC = () => {
 
   const getLoadingMessage = () => {
       if (state.step === 1) return "جاري تحليل العنوان واقتراح النظريات العلمية المناسبة...";
-      if (state.step === 2) return "جاري صياغة الفرضيات ورسم النموذج المفاهيمي للمواءمة...";
+      if (state.step === 2) return "جاري صياغة الفرضيات ومواءمة الإطار النظري...";
       return "جاري المعالجة...";
   };
 
   return (
-    <div className="min-h-screen w-full pb-0 flex flex-col">
+    <div className="min-h-screen w-full pb-0 flex flex-col bg-slate-50/50">
       {/* Header is now outside the main container constraints */}
       <Header />
 
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex-grow w-full">
-        <main className="relative mt-4">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex-grow w-full">
+        <main className="relative mt-8">
             {state.error && (
-                <div className="bg-red-50 text-red-800 p-4 rounded-xl mb-8 text-center border border-red-200 shadow-sm font-medium animate-in fade-in slide-in-from-top-4">
+                <div className="bg-rose-50 text-rose-900 p-6 rounded-2xl mb-8 text-center border border-rose-200 shadow-sm font-bold animate-in fade-in slide-in-from-top-4">
                     {state.error}
                 </div>
             )}
@@ -116,9 +116,9 @@ const App: React.FC = () => {
         </main>
       </div>
       
-      <footer className="w-full py-8 text-center mt-12 border-t border-slate-200/50 bg-slate-50/50">
-          <p className="text-slate-600 font-bold text-sm">© مركز بو جود للاستشارات البحثية. جميع الحقوق محفوظة</p>
-          <p className="text-slate-400 text-xs font-bold mt-2 font-mono tracking-wider" dir="ltr">@mShareeda 2025</p>
+      <footer className="w-full py-10 text-center mt-20 border-t border-slate-200 bg-white/50 backdrop-blur-sm">
+          <p className="text-slate-700 font-black text-sm">© مركز بو جود للاستشارات البحثية. جميع الحقوق محفوظة</p>
+          <p className="text-slate-400 text-xs font-bold mt-2 font-mono tracking-widest opacity-60 hover:opacity-100 transition-opacity" dir="ltr">@mShareeda 2025</p>
       </footer>
 
       {state.isLoading && <Loading message={getLoadingMessage()} />}

@@ -1,7 +1,6 @@
-
 import React from "react";
 import { Report, Theory, AcademicLevel } from "../types";
-import { RefreshCw, FileText, Layers, Download } from "lucide-react";
+import { RefreshCw, FileText, Layers, Download, Calendar } from "lucide-react";
 
 interface StepReportProps {
   report: Report;
@@ -25,9 +24,9 @@ const StepReport: React.FC<StepReportProps> = ({ report, theory, title, level, o
 
     const opt = {
       margin: [10, 10, 10, 10],
-      filename: `report-${new Date().toISOString().split('T')[0]}.pdf`,
+      filename: `Research-Alignment-${new Date().getTime()}.pdf`,
       image: { type: 'jpeg', quality: 0.98 },
-      html2canvas: { scale: 2, useCORS: true, logging: false },
+      html2canvas: { scale: 2, useCORS: true, logging: false, letterRendering: true },
       jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
       pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
     };
@@ -39,24 +38,24 @@ const StepReport: React.FC<StepReportProps> = ({ report, theory, title, level, o
     <div className="w-full max-w-5xl mx-auto animate-in fade-in duration-700 pb-10">
       
       {/* Action Bar */}
-      <div className="flex flex-col md:flex-row justify-between items-center mb-8 gap-4 bg-white p-4 rounded-2xl shadow-sm border border-slate-100">
-        <h2 className="text-xl font-extrabold text-slate-900 flex items-center gap-3">
-            <div className="bg-indigo-100 p-2 rounded-lg text-indigo-600">
-                <FileText className="w-6 h-6"/>
+      <div className="flex flex-col md:flex-row justify-between items-center mb-8 gap-4 bg-white/80 backdrop-blur-sm p-4 rounded-2xl shadow-sm border border-white/50 sticky top-24 z-30">
+        <h2 className="text-xl font-black text-slate-900 flex items-center gap-3">
+            <div className="bg-indigo-600 p-2 rounded-lg text-white shadow-md shadow-indigo-200">
+                <FileText className="w-5 h-5"/>
             </div>
             التقرير النهائي للمواءمة
         </h2>
         <div className="flex gap-3 w-full md:w-auto">
            <button
             onClick={handleExportPDF}
-            className="flex-1 md:flex-none justify-center px-5 py-3 bg-slate-900 text-white hover:bg-slate-800 rounded-xl flex items-center gap-2 transition-all text-sm font-bold shadow-lg shadow-slate-200"
+            className="flex-1 md:flex-none justify-center px-6 py-3 bg-slate-900 text-white hover:bg-slate-800 rounded-xl flex items-center gap-2 transition-all text-sm font-bold shadow-lg shadow-slate-200 hover:-translate-y-0.5 active:translate-y-0"
           >
             <Download className="w-4 h-4" />
             تصدير PDF
           </button>
           <button
             onClick={onReset}
-            className="flex-1 md:flex-none justify-center px-5 py-3 text-slate-600 hover:bg-slate-50 hover:text-indigo-600 border border-transparent hover:border-slate-200 rounded-xl flex items-center gap-2 transition-all text-sm font-bold"
+            className="flex-1 md:flex-none justify-center px-6 py-3 text-slate-600 hover:bg-white hover:text-indigo-600 border border-transparent hover:border-slate-200 hover:shadow-sm rounded-xl flex items-center gap-2 transition-all text-sm font-bold"
           >
             <RefreshCw className="w-4 h-4" />
             بحث جديد
@@ -65,37 +64,43 @@ const StepReport: React.FC<StepReportProps> = ({ report, theory, title, level, o
       </div>
 
       {/* Printable Area */}
-      <div id="report-content" className="bg-white p-8 md:p-12 rounded-3xl shadow-card border border-slate-100 relative overflow-hidden">
-        {/* Decor */}
-        <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-indigo-500 via-blue-500 to-indigo-500"></div>
+      <div id="report-content" className="bg-white p-10 md:p-16 rounded-[2.5rem] shadow-xl shadow-slate-200/50 border border-slate-100 relative overflow-hidden">
+        {/* Top accent */}
+        <div className="absolute top-0 left-0 w-full h-3 bg-gradient-to-r from-indigo-600 via-blue-500 to-indigo-600"></div>
+        
+        {/* Watermark/BG Decor */}
+        <div className="absolute top-20 left-10 w-64 h-64 bg-indigo-50/50 rounded-full blur-3xl -z-0 pointer-events-none mix-blend-multiply"></div>
 
         {/* Report Header */}
-        <div className="mb-10 border-b border-slate-100 pb-8">
-            <div className="flex justify-between items-start mb-4">
-               <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-100">
+        <div className="relative z-10 mb-12 border-b-2 border-slate-100 pb-10">
+            <div className="flex justify-between items-start mb-6">
+               <span className="inline-flex items-center px-4 py-1.5 rounded-full text-sm font-black bg-slate-900 text-white shadow-lg shadow-slate-200">
                   {level}
                </span>
-               <span className="text-slate-400 text-sm font-bold">
-                 {new Date().toLocaleDateString('ar-BH', { year: 'numeric', month: 'long', day: 'numeric' })}
-               </span>
+               <div className="flex items-center gap-2 text-slate-400 text-sm font-bold bg-slate-50 px-3 py-1 rounded-lg">
+                 <Calendar className="w-4 h-4" />
+                 <span>{new Date().toLocaleDateString('ar-BH', { year: 'numeric', month: 'long', day: 'numeric' })}</span>
+               </div>
             </div>
-            <h1 className="text-2xl md:text-3xl font-black text-slate-900 leading-tight mb-4">
+            <h1 className="text-3xl md:text-4xl font-black text-slate-900 leading-tight mb-6">
                 {title}
             </h1>
-            <div className="flex items-center gap-2 text-slate-600 font-bold">
-                <Layers className="w-5 h-5 text-indigo-500" />
-                <span>النظرية المعتمدة: <span className="text-indigo-700">{theory.name}</span></span>
+            <div className="inline-flex items-center gap-3 bg-indigo-50 px-5 py-3 rounded-xl border border-indigo-100">
+                <Layers className="w-5 h-5 text-indigo-600" />
+                <span className="text-slate-700 font-bold">النظرية المعتمدة:</span>
+                <span className="text-indigo-700 font-black text-lg">{theory.name}</span>
             </div>
         </div>
 
         {/* Justification */}
-        <div className="mb-12 break-inside-avoid">
-            <h3 className="text-lg font-bold text-slate-900 mb-4 border-r-4 border-indigo-500 pr-3">
-                مبررات المواءمة النظرية
-            </h3>
-            <div className="text-slate-700 leading-8 text-lg text-justify">
+        <div className="relative z-10 mb-14 break-inside-avoid">
+            <div className="flex items-center gap-3 mb-6">
+                <div className="w-1.5 h-8 bg-indigo-500 rounded-full"></div>
+                <h3 className="text-2xl font-black text-slate-900">مبررات المواءمة النظرية</h3>
+            </div>
+            <div className="text-slate-700 leading-9 text-lg text-justify font-medium bg-slate-50/50 p-8 rounded-2xl border border-slate-100/80">
                 {report.theory_integration.split('\n\n').map((paragraph, index) => (
-                    <p key={index} className={index > 0 ? "mt-8" : ""}>
+                    <p key={index} className={index > 0 ? "mt-8 pt-8 border-t border-slate-200/60" : ""}>
                         {paragraph}
                     </p>
                 ))}
@@ -103,29 +108,32 @@ const StepReport: React.FC<StepReportProps> = ({ report, theory, title, level, o
         </div>
 
         {/* Variables */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12 break-inside-avoid">
-            <div className="bg-green-50 border border-green-100 rounded-2xl p-6">
-                <h4 className="text-green-800 font-bold mb-2 text-sm">المتغير المستقل</h4>
-                <p className="text-green-900 font-bold text-lg">{report.independent_variable}</p>
+        <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-8 mb-14 break-inside-avoid">
+            <div className="bg-emerald-50/80 border border-emerald-100 rounded-3xl p-8 relative overflow-hidden group">
+                <div className="absolute top-0 right-0 w-24 h-24 bg-emerald-100 rounded-bl-full -mr-12 -mt-12 transition-transform group-hover:scale-110"></div>
+                <h4 className="text-emerald-800 font-extrabold mb-4 text-sm uppercase tracking-wider relative z-10">المتغير المستقل</h4>
+                <p className="text-emerald-950 font-bold text-xl leading-relaxed relative z-10">{report.independent_variable}</p>
             </div>
-            <div className="bg-red-50 border border-red-100 rounded-2xl p-6">
-                <h4 className="text-red-800 font-bold mb-2 text-sm">المتغير التابع</h4>
-                <p className="text-red-900 font-bold text-lg">{report.dependent_variable}</p>
+            <div className="bg-rose-50/80 border border-rose-100 rounded-3xl p-8 relative overflow-hidden group">
+                <div className="absolute top-0 right-0 w-24 h-24 bg-rose-100 rounded-bl-full -mr-12 -mt-12 transition-transform group-hover:scale-110"></div>
+                <h4 className="text-rose-800 font-extrabold mb-4 text-sm uppercase tracking-wider relative z-10">المتغير التابع</h4>
+                <p className="text-rose-950 font-bold text-xl leading-relaxed relative z-10">{report.dependent_variable}</p>
             </div>
         </div>
 
         {/* Hypotheses */}
-        <div className="break-inside-avoid">
-             <h3 className="text-lg font-bold text-slate-900 mb-4 border-r-4 border-indigo-500 pr-3">
-                فرضيات الدراسة المقترحة
-            </h3>
+        <div className="relative z-10 break-inside-avoid">
+             <div className="flex items-center gap-3 mb-6">
+                <div className="w-1.5 h-8 bg-indigo-500 rounded-full"></div>
+                <h3 className="text-2xl font-black text-slate-900">فرضيات الدراسة المقترحة</h3>
+            </div>
             <ul className="space-y-4">
                 {report.hypotheses.map((hypothesis, idx) => (
-                    <li key={idx} className="flex gap-4 bg-slate-50 p-5 rounded-xl border border-slate-100">
-                        <span className="flex-shrink-0 w-8 h-8 bg-white text-indigo-600 font-black rounded-full flex items-center justify-center border border-indigo-100 shadow-sm text-sm">
+                    <li key={idx} className="flex gap-5 bg-white p-6 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition-shadow items-start">
+                        <span className="flex-shrink-0 w-10 h-10 bg-indigo-600 text-white font-black rounded-xl flex items-center justify-center shadow-lg shadow-indigo-200 text-lg transform -rotate-3">
                             {idx + 1}
                         </span>
-                        <p className="text-slate-700 font-medium leading-7 pt-0.5">
+                        <p className="text-slate-700 font-bold text-lg leading-relaxed pt-1">
                             {hypothesis}
                         </p>
                     </li>
@@ -134,8 +142,8 @@ const StepReport: React.FC<StepReportProps> = ({ report, theory, title, level, o
         </div>
 
         {/* Footer for Report */}
-        <div className="mt-12 pt-6 border-t border-slate-100 text-center">
-             <p className="text-slate-400 text-sm font-medium">
+        <div className="mt-16 pt-8 border-t-2 border-slate-50 text-center relative z-10">
+             <p className="text-slate-400 text-sm font-bold bg-slate-50 inline-block px-4 py-2 rounded-full">
                 تم إنشاء هذا التقرير تلقائياً بواسطة نظام المواءمة النظرية الذكي عن طريق الذكاء الإصطناعي
              </p>
         </div>
